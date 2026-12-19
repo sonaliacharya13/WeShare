@@ -1,0 +1,141 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #fff8ed;
+  color: #29251f;
+}
+
+.app {
+  min-height: 100vh;
+  background: #fff8ed;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+}
+
+.navbar h2 {
+  font-size: 26px;
+  font-weight: 800;
+  color: #f06449;
+}
+
+.navbar span {
+  font-size: 14px;
+  font-weight: 600;
+  color: #82776b;
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 5vw, 55px);
+  font-weight: 800;
+  margin-bottom: 16px;
+  letter-spacing: -2px;
+}
+
+.hero > p {
+  color: #82776b;
+  font-size: 16px;
+  margin-bottom: 40px;
+}
+
+.upload-box {
+  max-width: 540px;
+  margin: auto;
+  padding: 45px 20px;
+  border: 2px dashed #f4a58e;
+  border-radius: 25px;
+  background: #ffeadf;
+}
+
+.upload-box svg {
+  color: #f06449;
+}
+
+.upload-box h3 {
+  margin: 15px 0 8px;
+  font-size: 21px;
+}
+
+.upload-box p {
+  color: #82776b;
+  margin-bottom: 20px;
+}
+
+.upload-box input {
+  max-width: 100%;
+}
+
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 25px;
+  padding: 15px 28px;
+  background: #f06449;
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.share-btn:hover {
+  background: #d94e35;
+  transform: translateY(-2px);
+}
+
+.features {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 55px;
+  color: #62594f;
+}
+
+.features span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.features svg {
+  width: 19px;
+  color: #e58b36;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 20px;
+  }
+
+  .hero {
+    padding-top: 50px;
+  }
+
+  .features {
+    flex-direction: column;
+    align-items: center;
+  }
+}
