@@ -1,8 +1,34 @@
 
-import { Upload, QrCode, ShieldCheck } from "lucide-react";
+import { useState } from "react";
+import { Upload, QrCode, ShieldCheck, X, File } from "lucide-react";
 import "./App.css";
 
 function App() {
+  const [files, setFiles] = useState([]);
+
+  const handleFileChange = (event) => {
+  const selectedFiles = Array.from(event.target.files);
+
+  setFiles((previousFiles) => [
+    ...previousFiles,
+    ...selectedFiles
+  ]);
+
+  event.target.value = "";
+};
+
+  const removeFile = (index) => {
+    setFiles(files.filter((_, i) => i !== index));
+  };
+
+  const formatSize = (bytes) => {
+    return bytes < 1024 * 1024
+      ? (bytes / 1024).toFixed(1) + " KB"
+      : (bytes / (1024 * 1024)).toFixed(2) + " MB";
+  };
+
+  const totalSize = files.reduce((total, file) => total + file.size, 0);
+
   return (
     <div className="app">
       <nav className="navbar">
@@ -19,10 +45,42 @@ function App() {
           <h3>Select your files</h3>
           <p>Choose files to share with another device.</p>
 
-          <input type="file" multiple />
+          <input
+            type="file"
+            multiple
+            onChange={handleFileChange}
+          />
         </div>
 
-        <button className="share-btn">
+        {files.length > 0 && (
+          <div className="file-list">
+            <h3>Selected Files ({files.length})</h3>
+
+            {files.map((file, index) => (
+              <div className="file-item" key={index}>
+                <File size={20} />
+
+                <div className="file-info">
+                  <strong>{file.name}</strong>
+                  <small>{formatSize(file.size)}</small>
+                </div>
+
+                <button
+                  className="remove-btn"
+                  onClick={() => removeFile(index)}
+                >
+                  <X size={18} />
+                </button>
+              </div>
+            ))}
+
+            <p className="total-size">
+              Total size: {formatSize(totalSize)}
+            </p>
+          </div>
+        )}
+
+        <button className="share-btn" disabled={files.length === 0}>
           Generate QR Code <QrCode size={18} />
         </button>
 

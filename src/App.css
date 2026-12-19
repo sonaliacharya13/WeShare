@@ -139,3 +139,56 @@ body {
     align-items: center;
   }
 }
+
+.file-list {
+  max-width: 520px;
+  margin: 25px auto 0;
+  text-align: left;
+}
+
+.file-list h3 {
+  margin-bottom: 12px;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffeadf;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.file-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.file-info strong {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.file-info small {
+  color: #82776b;
+}
+
+.remove-btn {
+  border: none;
+  background: transparent;
+  color: #f06449;
+  cursor: pointer;
+}
+
+.total-size {
+  text-align: right;
+  font-size: 13px;
+  color: #82776b;
+}
+
+.share-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
