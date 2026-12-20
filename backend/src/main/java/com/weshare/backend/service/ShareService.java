@@ -135,4 +135,22 @@ public SharedFile getFileForDownload(String token, Long fileId) {
             .orElseThrow(() ->
                     new IllegalArgumentException("File not found."));
 }
+
+@Transactional(readOnly = true)
+public List<SharedFile> getFilesForDownload(String token) {
+
+    ShareSession session = shareSessionRepository
+            .findByShareToken(token)
+            .orElseThrow(() ->
+                    new IllegalArgumentException("Share link not found."));
+
+    if (session.getExpiresAt().isBefore(
+            java.time.LocalDateTime.now())) {
+        throw new IllegalArgumentException("Share link has expired.");
+    }
+
+    return sharedFileRepository
+            .findByShareSessionId(session.getId());
+}
+
 }

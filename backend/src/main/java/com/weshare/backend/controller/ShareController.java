@@ -18,6 +18,13 @@ import com.weshare.backend.entity.SharedFile;
 import com.weshare.backend.service.FileStorageService;
 import java.nio.file.Path;
 
+import java.io.ByteArrayOutputStream;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
+import java.nio.file.Files;
+
 @RestController
 @RequestMapping("/api/shares")
 public class ShareController {
@@ -103,4 +110,84 @@ public ResponseEntity<?> downloadFile(
                 .body(Map.of("error", "Unable to access file."));
     }
 }
+
+@GetMapping("/{token}/download-all")
+public ResponseEntity<?> downloadAllFiles(
+        @PathVariable String token) {
+
+    try {
+        List<SharedFile> files =
+                shareService.getFilesForDownload(token);
+
+        if (files.isEmpty()) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error", "No files available."));
+        }
+
+        ByteArrayOutputStream byteArrayOutputStream =
+                new ByteArrayOutputStream();
+
+        Set<String> usedNames = new HashSet<>();
+
+        try (ZipOutputStream zipOutputStream =
+                     new ZipOutputStream(byteArrayOutputStream)) {
+
+            for (SharedFile file : files) {
+
+                Path path = fileStorageService
+                        .getFile(file.getStoragePath());
+
+                String fileName = file.getOriginalName()
+                        .replace("\\", "/");
+
+                fileName = fileName.substring(
+                        fileName.lastIndexOf("/") + 1);
+
+                String uniqueName = fileName;
+                int count = 1;
+
+                while (!usedNames.add(uniqueName)) {
+                    int dot = fileName.lastIndexOf(".");
+
+                    if (dot > 0) {
+                        uniqueName = fileName.substring(0, dot)
+                                + "(" + count++ + ")"
+                                + fileName.substring(dot);
+                    } else {
+                        uniqueName = fileName
+                                + "(" + count++ + ")";
+                    }
+                }
+
+                zipOutputStream.putNextEntry(
+                        new ZipEntry(uniqueName));
+
+                Files.copy(path, zipOutputStream);
+
+                zipOutputStream.closeEntry();
+            }
+        }
+
+        return ResponseEntity.ok()
+                .header(
+                    org.springframework.http.HttpHeaders.CONTENT_DISPOSITION,
+                    "attachment; filename=\"weshare-files.zip\""
+                )
+                .contentType(
+                    org.springframework.http.MediaType.APPLICATION_OCTET_STREAM
+                )
+                .body(byteArrayOutputStream.toByteArray());
+
+    } catch (IllegalArgumentException e) {
+
+        return ResponseEntity.badRequest()
+                .body(Map.of("error", e.getMessage()));
+
+    } catch (IOException e) {
+
+        return ResponseEntity.internalServerError()
+                .body(Map.of("error", "ZIP creation failed."));
+    }
+}
+
 }
