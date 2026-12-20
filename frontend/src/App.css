@@ -1,6 +1,99 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
+
+
+/* QR code result */
+
+.qr-result {
+  max-width: 540px;
+  margin: 35px auto 0;
+  padding: 30px 20px;
+  background: #ffeadf;
+  border-radius: 20px;
+}
+
+.qr-result h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.qr-result > p {
+  color: #82776b;
+  font-size: 14px;
+}
+
+.qr-image {
+  display: flex;
+  justify-content: center;
+  margin: 25px auto;
+  padding: 15px;
+  width: fit-content;
+  background: white;
+  border-radius: 12px;
+}
+
+.expiry-text {
+  margin-bottom: 20px;
+}
+
+.share-link {
+  display: flex;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.share-link input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #f4a58e;
+  border-radius: 9px;
+  background: white;
+  font-family: inherit;
+}
+
+.share-link button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 12px;
+  border: none;
+  border-radius: 9px;
+  background: #f06449;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.error-message {
+  color: #d94e35;
+  margin-top: 15px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .qr-result {
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+
+  .share-link input {
+    font-size: 11px;
+  }
+}
+
 * {
   margin: 0;
   padding: 0;
