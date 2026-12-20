@@ -18,6 +18,16 @@ public class FileStorageService {
     @Value("${file.upload-dir:uploads}")
     private String uploadDir;
 
+    public Path getFile(String storagePath) {
+    Path path = Paths.get(storagePath).toAbsolutePath().normalize();
+
+    if (!Files.exists(path) || !Files.isRegularFile(path)) {
+        throw new IllegalArgumentException("File not found.");
+    }
+
+    return path;
+}
+
     public String storeFile(MultipartFile file) throws IOException {
 
         Path uploadPath = Paths.get(uploadDir)
@@ -57,4 +67,5 @@ public class FileStorageService {
 
         return targetLocation.toString();
     }
+
 }
