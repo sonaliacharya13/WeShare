@@ -2,12 +2,25 @@
 import { useState } from "react";
 import { Upload, QrCode, ShieldCheck, X, File } from "lucide-react";
 import "./App.css";
+import axios from "axios";
+import { useEffect } from "react";
+
 
 function App() {
   const [files, setFiles] = useState([]);
 
   const handleFileChange = (event) => {
   const selectedFiles = Array.from(event.target.files);
+
+  useEffect(() => {
+  axios.get("http://localhost:8080/api/test")
+    .then((response) => {
+      console.log(response.data);
+    })
+    .catch((error) => {
+      console.error("Backend connection failed:", error);
+    });
+}, []);
 
   setFiles((previousFiles) => [
     ...previousFiles,
