@@ -1,4 +1,5 @@
-package com.weshare.backend;
+
+package com.weshare.backend.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -10,12 +11,21 @@ public class CorsConfig {
 
     @Bean
     public WebMvcConfigurer corsConfigurer() {
+
         return new WebMvcConfigurer() {
+
             @Override
             public void addCorsMappings(CorsRegistry registry) {
+
                 registry.addMapping("/api/**")
-                        .allowedOrigins("http://localhost:5173")
-                        .allowedMethods("GET", "POST", "DELETE", "OPTIONS");
+                        .allowedOrigins(
+                                "http://localhost:5173",
+                                "http://10.173.11.170:5173"
+                        )
+                        .allowedMethods(
+                                "GET", "POST", "DELETE", "OPTIONS"
+                        )
+                        .allowedHeaders("*");
             }
         };
     }

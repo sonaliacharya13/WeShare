@@ -16,7 +16,8 @@ import { QRCodeSVG } from "qrcode.react";
 import axios from "axios";
 import "./App.css";
 
-const API = "http://localhost:8080/api/shares";
+const API = "http://10.173.11.170:8080/api/shares";
+const FRONTEND_URL = "http://10.173.11.170:5173";
 
 function formatSize(bytes) {
   return bytes < 1024 * 1024
@@ -131,8 +132,8 @@ function App() {
   };
 
   const shareUrl = shareToken
-    ? `${window.location.origin}/share/${shareToken}`
-    : "";
+  ? `${FRONTEND_URL}/share/${shareToken}`
+  : "";
 
   const copyLink = async () => {
     try {
